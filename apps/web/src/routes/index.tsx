@@ -63,7 +63,7 @@ export function CourseLibrary({ catalog = courses }: { catalog?: readonly Course
         </HStack>}
         <VStack as="section" id="courses" aria-label="Courses" gap={4}>
           {(query || topic !== "all") && <Text as="p" type="supporting" color="secondary" role="status">{visible.length} {visible.length === 1 ? "course" : "courses"}</Text>}
-          {visible.length ? <Grid columns={{ minWidth: 280, max: catalog.length > 2 ? 3 : 2 }} gap={6}>
+          {visible.length ? <Grid columns={{ minWidth: 280, max: 2 }} gap={6}>
             {visible.map((course) => <CourseCard key={course.id} course={course} hasCountdown={course.id === nextRelease} />)}
           </Grid> : <VStack align="center" gap={3} paddingBlock={10}>
             <Heading level={2}>No matching courses</Heading>

@@ -125,6 +125,8 @@ export function LessonReader({ lesson }: { lesson: CourseLesson }) {
   const lab = labs[lesson.id];
   const interaction = course.content.interaction;
   const guide = interaction?.guides[lesson.id];
+  const moduleIndex = course.content.modules.findIndex((module) => module.title === lesson.moduleTitle);
+  const systemOutput = course.content.designSystems?.outputs[moduleIndex];
 
   useEffect(() => openLesson(lesson.id), [lesson.id, openLesson]);
 
@@ -179,7 +181,7 @@ export function LessonReader({ lesson }: { lesson: CourseLesson }) {
         <VStack as="section" id="lesson-practice" gap={2} aria-labelledby="practice-heading" data-scroll-reveal>
           <Heading level={2} id="practice-heading">Try it at work</Heading>
           <Text as="p" type="body">{lesson.practice}</Text>
-          {course.content.designSystems && <Button label="Add to your system project" href={`${coursePageHref(course, "project")}#${course.content.designSystems.outputs[course.content.modules.findIndex((module) => module.title === lesson.moduleTitle)].id}`} variant="secondary" />}
+          {systemOutput && <Button label="Add to your system project" href={`${coursePageHref(course, "project")}#${systemOutput.id}`} variant="secondary" />}
           {interaction && <Button label="Open your capstone workspace" href={`/courses/${course.id}/project`} variant="secondary" />}
           {course.id === dataVisualizationId && challengeFor(lesson.id) && <Button href={`/challenges?lesson=${lesson.id}`} label={progress.learning.challenges[lesson.id] ? "Revisit the design challenge" : "Try a design challenge"} variant="secondary" />}
           {course.id === dataVisualizationId && course.content.hasProjects && lesson.id === "capstone" && <>

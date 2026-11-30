@@ -1,6 +1,6 @@
 # ![Graphnotes](apps/web/public/graphnotes-logo.svg)
 
-Graphnotes offers self-paced Data Visualization and Human–Computer Interaction courses for product designers. Both include lessons, questions with feedback, flashcards, quizzes, reading sources, and browser-saved progress. Data Visualization includes Chart Lab, its 49-entry atlas, and chart capstones. HCI includes 40 lessons in ten modules, 16 interface experiments, a plain-language glossary, saved predictions, and two independent capstone workspaces. All teaching observations and lab transactions are clearly fictional.
+Graphnotes offers self-paced Data Visualization, Human–Computer Interaction, and Design Systems courses for product designers. All include lessons, questions with feedback, flashcards, quizzes, reading sources, and browser-saved progress. Data Visualization includes Chart Lab, its 49-entry atlas, and chart capstones. HCI includes 40 lessons in ten modules, 16 interface experiments, a plain-language glossary, saved predictions, and two independent capstone workspaces. Design Systems includes 32 lessons in eight modules, an eight-week study plan, 64 scenario questions, 32 flashcards, a glossary, and a saved cumulative project with worked examples and a self-review rubric. Teaching cases and lab transactions are clearly labeled as fictional.
 
 ## Local development
 
@@ -28,7 +28,7 @@ The [Hono API](http://localhost:3000) uses SQLite at `local.db` in the project r
 
 ## Course content
 
-Data Visualization lesson copy and questions live in `apps/web/src/course/curriculum.ts`. HCI content, sources, activities, glossary, and project state live in `apps/web/src/course/hci/`. See `docs/hci-course-implementation.md` for HCI routes, learning behavior, and validation. The original learning datasets and chart variants live in `apps/web/src/course/lab-data.ts`. Reading notes live in `apps/web/src/course/sources.ts` and appear on the Sources page. Lesson IDs also key browser progress, so keep them stable when revising content.
+Data Visualization lesson copy and questions live in `apps/web/src/course/curriculum.ts`. HCI content, sources, activities, glossary, and project state live in `apps/web/src/course/hci/`. See `docs/hci-course-implementation.md` for HCI routes, learning behavior, and validation. Design Systems content and its project workspace live in `apps/web/src/course/design-systems/`; its source analysis and teaching plan are in `docs/design-systems-course-plan.md`, with implementation and validation in `docs/design-systems-course-implementation.md`. The original learning datasets and chart variants live in `apps/web/src/course/lab-data.ts`. Reading notes live in `apps/web/src/course/sources.ts` and appear on the Sources page. Lesson IDs also key browser progress, so keep them stable when revising content.
 
 ## Project layout
 

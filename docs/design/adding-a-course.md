@@ -1,6 +1,6 @@
 # Adding a course to Graphnotes
 
-The library, course overview, lesson reader, quizzes, flashcards, preferences, and reading sources share templates. Data Visualization and Human–Computer Interaction are available in the local catalog. HCI now has a complete curriculum and course-specific interaction practice; its former scheduled countdown has been replaced by the available course card. Publishing these workspace changes to a hosted environment is separate.
+The library, course overview, lesson reader, quizzes, flashcards, preferences, and reading sources share templates. Data Visualization, Human–Computer Interaction, and Design Systems are available in the local catalog. HCI now has a complete curriculum and course-specific interaction practice; its former scheduled countdown has been replaced by the available course card. Publishing these workspace changes to a hosted environment is separate.
 
 ## Add a planned or scheduled course
 
@@ -33,7 +33,7 @@ Write its modules in a content file. `CourseModule` is exported from `course/cat
 
 Use `defineCourseContent(modules, extras)` from the catalog, then set the registry entry to `status: "available"` with that `content`. Lesson count, total duration, quiz bank, review queue, and the course outline derive from the modules. The same lesson ID can safely occur in two different courses, but IDs must be unique within one course. Do not reuse an old ID for unrelated material after publishing.
 
-Optional `extras` include article/book sources, lesson chart labs, a quiz bank with additional scenario questions, meaningful milestones, and `interaction` content (lesson guides, experiments, glossary, and module outputs). `defineCourseContent` supplies an ordinary recall milestone; add only milestones supported by the course’s actual practice activities.
+Optional `extras` include article/book sources, lesson chart labs, a quiz bank with additional scenario questions, meaningful milestones, `designSystems` content for the systems study plan/glossary/project, and `interaction` content (lesson guides, experiments, glossary, and module outputs). `defineCourseContent` supplies an ordinary recall milestone; add only milestones supported by the course’s actual practice activities.
 
 Data Visualization’s Chart Lab, design challenges, and capstone are subject-specific extensions. They remain intact on their existing routes and are shown only inside Data Visualization. A new course gets the shared lesson/quiz/flashcard tools automatically. HCI supplies its own interaction renderer and course-scoped practice/project pages. A new kind of interactive exercise or project requires its own content/renderer integration; do not enable the Data Visualization extensions for another subject by copying its flags.
 
@@ -44,6 +44,7 @@ The shared routes are:
 - `/courses/<course-id>` — overview.
 - `/courses/<course-id>/lessons/<lesson-id>` — lesson.
 - `/courses/<course-id>/quizzes` and `/review` — course-scoped practice.
+- Design Systems also supports `/study-plan`, `/project`, and `/glossary`. Its module notes, self-checks, route, and rubric are stored under `designSystems` in its course-scoped progress; older v2 records receive empty defaults. Its project activity uses `system-pilot`.
 - `/courses/<course-id>/preferences` and `/sources` — preferences, backups, creator credit, and course reading sources.
 
 Use the catalog’s `courseOverviewHref`, `courseLessonHref`, and `coursePageHref` helpers. The old `/course`, `/lesson/...`, `/quizzes`, `/review`, `/preferences`, and `/sources` URLs still work for Data Visualization. Existing reading-source IDs and anchors are retained.
@@ -64,7 +65,7 @@ Appearance remains a separate global preference. Other tabs receive course-scope
 
 The library renders `courses` through `CourseCard` rather than one-off page markup. It uses a shared 16:9 cover and compact title row; published entries appear first. New courses show their curriculum-derived duration, Continue appears beside the title for started courses, and completed courses offer Review. The Figma layout omits lesson counts and progress bars from this page; course progress remains saved and visible inside the course. A creator panel sits below the catalog.
 
-With the current two entries there are no search/filter controls. Search appears at six entries. Topic filtering appears with search only when at least two topics each have two or more courses. The grid allows three columns once the catalog contains more than two entries, then reflows according to available width. Unpublished courses stay non-interactive until content is available.
+With the current three entries there are no search/filter controls. Search appears at six entries. Topic filtering appears with search only when at least two topics each have two or more courses. The grid allows three columns once the catalog contains more than two entries, then reflows according to available width. Unpublished courses stay non-interactive until content is available.
 
 A separate Continue learning row and learning paths are intentionally deferred until real multi-course usage requires them. Progress already remains on each course card.
 

@@ -37,7 +37,8 @@ describe("a growing course catalog", () => {
     expect(nearestReleaseId(catalog)).toBe(next.id);
   });
   test("single-item topics are withheld and already available topics are not requests", () => {
-    expect(catalogTopics(courses)).toEqual([]);
+    expect(catalogTopics(fixtures(2))).toEqual([]);
+    expect(catalogTopics(courses)).toEqual([{ value: "Design foundations", label: "Design foundations" }]);
     expect(catalogTopics(fixtures(6))).toHaveLength(2);
     expect(requestableTopics([{ ...dataVisualizationCourse, title: "UX Research" }])).not.toContain("UX Research");
     expect(requestableTopics([{ ...dataVisualizationCourse, id: "human-computer-interaction", title: "Human–computer interaction" }])).not.toContain("Human–Computer Interaction (HCI)");

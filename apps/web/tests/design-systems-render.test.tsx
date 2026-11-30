@@ -58,13 +58,14 @@ test("course-specific routes reject unrelated activities and missing courses", (
   expect(supportsCoursePage("design-systems", "unknown")).toBe(false);
 });
 
-test("the systems overview and library preview expose shared-style controls and an accessible specimen", async () => {
+test("the systems preview animates without header controls and retains an accessible specimen", async () => {
   const { OverviewSystem } = await import("../src/course/overview-system");
   for (const isPreview of [true, false]) {
     const html = await renderPage(() => <OverviewSystem isPreview={isPreview} />);
-    expect(html).toContain('aria-label="Change shared color"');
-    expect(html).toContain('aria-label="Change component corners"');
-    expect(html).toContain('aria-label="Pause shared style animation"');
+    expect(html).not.toContain('aria-label="Change shared color"');
+    expect(html).not.toContain('aria-label="Change component corners"');
+    expect(html).not.toContain("shared style animation");
+    expect(html).not.toContain("SHARED STYLES");
     expect(html).toContain('Terracotta shared accent with soft corners');
     expect(html.includes("One change. Every component.")).toBe(!isPreview);
   }

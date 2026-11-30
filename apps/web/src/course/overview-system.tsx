@@ -70,7 +70,7 @@ export function OverviewSystem({ isPreview = false }: { isPreview?: boolean }) {
         <text x={313} y={92} className="system-button-label">Continue</text>
         <rect x={264} y={122} width={168} height={38} rx={rounded ? 19 : 6} className="system-field system-shape" />
         <text x={280} y={146} className="system-field-label">Email address</text>
-        <path d="M402 133V149" className="system-caret" />
+        <path d="M366 133V149" className="system-caret" />
         <rect x={264} y={182} width={24} height={24} rx={rounded ? 12 : 4} className="system-accent system-shape" />
         <path d="m270 194 4 4 8-9" className="system-button-mark" />
         <text x={301} y={199} className="system-option-label">Keep me updated</text>

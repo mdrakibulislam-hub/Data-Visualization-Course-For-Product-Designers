@@ -62,9 +62,9 @@ export function OverviewSystem({ isPreview = false }: { isPreview?: boolean }) {
       </g>
       <g aria-hidden="true">
         <rect x={48} y={76} width={126} height={128} rx={10} className="system-source-panel" />
-        <rect x={89} y={90} width={44} height={44} rx={rounded ? 22 : 8} className="system-accent system-shape" />
-        <text x={111} y={158} textAnchor="middle" className="system-token-title">Accent</text>
-        <text x={111} y={175} textAnchor="middle" className="system-token-value">{colors[color]}</text>
+        <rect x={89} y={97} width={44} height={44} rx={rounded ? 22 : 8} className="system-accent system-shape" />
+        <text x={111} y={165} textAnchor="middle" className="system-token-title">Accent</text>
+        <text x={111} y={182} textAnchor="middle" className="system-token-value">{colors[color]}</text>
         <rect x={264} y={68} width={168} height={38} rx={rounded ? 19 : 6} className="system-accent system-shape" />
         <path d="m285 87 4 4 8-9" className="system-button-mark" />
         <text x={313} y={92} className="system-button-label">Continue</text>

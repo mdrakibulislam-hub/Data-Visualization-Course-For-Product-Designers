@@ -6,6 +6,9 @@ import { hciModules } from "./hci/curriculum";
 import { hciInteraction } from "./hci/data";
 import { hciBooks, hciArticles } from "./hci/sources";
 import { hciCourseId, type InteractionContent } from "./hci/types";
+import { designSystemsModules } from "./design-systems/curriculum";
+import { designSystemsContent, designSystemsId, type DesignSystemsContent } from "./design-systems/data";
+import { designSystemsArticles, designSystemsBooks } from "./design-systems/sources";
 import { createQuizBank, dataVisualizationQuiz } from "./quiz-data";
 import { articleSources, bookSources } from "./sources";
 import { milestoneDefinitions, type MilestoneId } from "./learning-state";
@@ -24,6 +27,7 @@ export type CourseContent = {
   hasProjects: boolean;
   milestones: readonly { id: MilestoneId; title: string; description: string }[];
   interaction?: InteractionContent;
+  designSystems?: DesignSystemsContent;
 };
 
 type CourseDetails = {
@@ -75,10 +79,23 @@ export const hciCourse: AvailableCourse = {
   }),
 };
 
+export const designSystemsCourse: AvailableCourse = {
+  id: designSystemsId,
+  title: "Design systems",
+  description: "Build shared patterns, clear guidance, and a system your team can maintain.",
+  topic: "Design foundations",
+  cover: "interaction",
+  status: "available",
+  content: defineCourseContent(designSystemsModules, {
+    articles: designSystemsArticles, books: designSystemsBooks, designSystems: designSystemsContent, hasProjects: true,
+  }),
+};
+
 /** Add course content and one entry here; every catalog card uses the same template. */
 export const courses: readonly Course[] = [
   dataVisualizationCourse,
   hciCourse,
+  designSystemsCourse,
 ];
 
 export function findCourse(id: string) { return courses.find((course) => course.id === id); }

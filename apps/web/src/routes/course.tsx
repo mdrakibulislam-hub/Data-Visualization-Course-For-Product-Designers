@@ -46,6 +46,7 @@ export function CourseOverview() {
             )}
             {course.id === dataVisualizationId && <Button href="/lab" label="Chart lab" variant="secondary" size="lg" className="course-action" />}
             {course.content.interaction && <Button href={coursePageHref(course, "practice")} label="Interaction lab" variant="secondary" size="lg" className="course-action" />}
+            {course.content.designSystems && <Button href={coursePageHref(course, "study-plan")} label="Study plan" variant="secondary" size="lg" className="course-action" />}
           </HStack>
           <p className="course-meta course-hero-pace" id="course-pace">
             {progress.lastLesson && resume
@@ -66,6 +67,15 @@ export function CourseOverview() {
       )}
 
       <LearningSummary />
+
+      {course.content.designSystems && <VStack as="section" gap={4} paddingBlock={6} aria-labelledby="system-course-approach">
+        <VStack gap={2}>
+          <Heading level={2} id="system-course-approach">Build a small system, one decision at a time.</Heading>
+          <Text as="p">Start with a shared problem, then work through patterns, foundations, component contracts, accessibility, documentation, and sustainable change. Each of the eight modules adds to a workshop-booking system, with worked examples and stretch tasks for experienced designers.</Text>
+          <Text as="p" color="secondary">Try one module a week. Allow about 5 hours 20 minutes for the lessons, plus 6–8 hours of project work and 2 hours of recall. These are estimates. Use paper, a design tool, or code; the core course needs no paid book or software.</Text>
+        </VStack>
+        <HStack gap={2} wrap="wrap"><Button label="Open your project workspace" href={coursePageHref(course, "project")} /><Button label="Design systems in plain words" href={coursePageHref(course, "glossary")} /></HStack>
+      </VStack>}
 
       {course.content.interaction && <VStack as="section" gap={4} paddingBlock={6} aria-labelledby="hci-course-approach">
         <VStack gap={2}><Heading level={2} id="hci-course-approach">Learn an idea. Try it. Explain a decision.</Heading><Text as="p">Start with everyday situations, then build an appointment or team-access redesign through ten modules. Each lesson has a worked explanation, two questions, and a recall card. No coding, psychology course, or advanced mathematics is required.</Text><Text as="p" color="secondary">The lesson time includes reading, a short activity, and questions. Allow another 4–6 hours for project work and review. Deeper reading is optional.</Text></VStack>

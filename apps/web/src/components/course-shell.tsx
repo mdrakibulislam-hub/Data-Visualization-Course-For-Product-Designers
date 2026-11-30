@@ -153,6 +153,7 @@ export function CourseShell({ children }: { children: ReactNode }) {
     <>
       <SideNavSection title="Course">
         <SideNavItem label="Overview" href={courseOverviewHref(course)} icon={Library} isSelected={path === "/course" || path === courseOverviewHref(course)} />
+        {course.content.designSystems && <SideNavItem label="Study plan" href={coursePageHref(course, "study-plan")} icon={BookOpen} isSelected={path === coursePageHref(course, "study-plan")} />}
       </SideNavSection>
       <SideNavSection title="Lessons">
         {modules.map((module, index) => (
@@ -186,9 +187,11 @@ export function CourseShell({ children }: { children: ReactNode }) {
         <SideNavItem label="Quizzes" href={coursePageHref(course, "quizzes")} icon={HelpCircle} isSelected={path === "/quizzes" || path === coursePageHref(course, "quizzes")} />
         {course.id === dataVisualizationId && <SideNavItem label="Capstone project" href="/capstone" icon={Checklist} isSelected={path === "/capstone"} />}
         {course.content.interaction && <SideNavItem label="Capstone project" href={coursePageHref(course, "project")} icon={Checklist} isSelected={path === coursePageHref(course, "project")} />}
+        {course.content.designSystems && <SideNavItem label="System project" href={coursePageHref(course, "project")} icon={Checklist} isSelected={path === coursePageHref(course, "project")} />}
       </SideNavSection>
       <SideNavSection title="Other">
         {course.content.interaction && <SideNavItem label="HCI in plain words" href={coursePageHref(course, "glossary")} icon={HelpCircle} isSelected={path === coursePageHref(course, "glossary")} />}
+        {course.content.designSystems && <SideNavItem label="Systems in plain words" href={coursePageHref(course, "glossary")} icon={HelpCircle} isSelected={path === coursePageHref(course, "glossary")} />}
         <SideNavItem label="Preferences" href={coursePageHref(course, "preferences")} icon={Settings} isSelected={path === "/preferences" || path === coursePageHref(course, "preferences")} />
         <SideNavItem label="Credits" href={coursePageHref(course, "sources")} icon={DocumentCopy} isSelected={path === "/sources" || path === coursePageHref(course, "sources")} />
         <SideNavItem label="More courses" href="/" icon={Grid} />

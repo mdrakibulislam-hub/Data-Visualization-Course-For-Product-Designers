@@ -9,9 +9,11 @@ import { saveCourseProgress } from "./progress-storage";
 import { publishProgress, readSavedProgress, useSavedProgress } from "./use-saved-progress";
 import type { Progress } from "./progress-data";
 import { hciProjectIds, hciStepIds, hciRubricIds, type HciProject, type HciProjectId } from "./hci/state";
+import { parseSystemProgress, type SystemProgress } from "./design-systems/state";
 export { createProgressBackup, readProgressBackup, type Progress } from "./progress-data";
 
 type ProgressContextValue = {
+  updateSystemProject: (change: (project: SystemProgress) => SystemProgress) => void;
   progress: Progress;
   today: string;
   setWeeklyGoal: (goal: number) => void;
@@ -79,6 +81,14 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const value: ProgressContextValue = {
     ...snapshot,
     today,
+    updateSystemProject: (change) => {
+      if (!course.content.designSystems) return;
+      update((previous) => {
+        const designSystems = parseSystemProgress(change(previous.designSystems));
+        const changed = JSON.stringify(designSystems) !== JSON.stringify(previous.designSystems);
+        return { ...previous, designSystems, learning: changed ? recordActivity(previous.learning, dayKey(), "projects", "system-pilot") : previous.learning };
+      });
+    },
     setWeeklyGoal: (goal) => {
       if ([0, 2, 3, 4, 5].includes(goal)) update((previous) => ({ ...previous, learning: { ...previous.learning, weeklyGoal: goal } }));
     },

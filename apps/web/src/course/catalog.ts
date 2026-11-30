@@ -14,7 +14,7 @@ import { articleSources, bookSources } from "./sources";
 import { milestoneDefinitions, type MilestoneId } from "./learning-state";
 
 export const dataVisualizationId = "data-visualization";
-export type CourseCover = "data" | "perception" | "interaction" | "research";
+export type CourseCover = "data" | "perception" | "interaction" | "research" | "system";
 export type CourseModule = typeof dataVisualizationModules[number];
 export type CourseContent = {
   modules: readonly CourseModule[];
@@ -84,7 +84,7 @@ export const designSystemsCourse: AvailableCourse = {
   title: "Design systems",
   description: "Build shared patterns, clear guidance, and a system your team can maintain.",
   topic: "Design foundations",
-  cover: "interaction",
+  cover: "system",
   status: "available",
   content: defineCourseContent(designSystemsModules, {
     articles: designSystemsArticles, books: designSystemsBooks, designSystems: designSystemsContent, hasProjects: true,

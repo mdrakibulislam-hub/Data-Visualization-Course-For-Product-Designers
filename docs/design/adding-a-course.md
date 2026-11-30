@@ -17,7 +17,7 @@ Add one entry to `apps/web/src/course/catalog.ts` in `courses`:
 }
 ```
 
-IDs are permanent URL/storage identifiers: use a unique lowercase slug. Available covers are `data`, `perception`, `interaction`, and `research`. Add another original SVG subject illustration in `components/course-artwork.tsx` and extend `CourseCover` when needed.
+IDs are permanent URL/storage identifiers: use a unique lowercase slug. Available covers are `data`, `perception`, `interaction`, `research`, and `system`. The `system` cover uses the interactive shared-style preview in `course/overview-system.tsx`. Add another original SVG subject illustration in `components/course-artwork.tsx` and extend `CourseCover` when needed.
 
 A scheduled entry uses `status: "scheduled"` and a confirmed ISO `releaseAt` with a timezone. The earliest scheduled entry receives the launch countdown; others show a short release date. Reaching the date does not publish missing content automatically.
 

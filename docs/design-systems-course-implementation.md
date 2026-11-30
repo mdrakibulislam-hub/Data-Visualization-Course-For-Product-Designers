@@ -28,7 +28,7 @@ Core learning is self-contained. Paper, design-tool, and coded projects are supp
 - `/courses/design-systems/glossary`: searchable definitions and examples, with a clear empty state.
 - `/courses/design-systems/quizzes`, `/review`, `/sources`, and `/preferences`: shared course-scoped tools.
 
-`supportsCoursePage` validates the route against the selected course. HCI keeps its own practice, project, and glossary renderers. Design Systems cannot enter the HCI lab, and Data Visualization keeps its existing subject-specific project URLs. The library uses its existing third-card layout and artwork. The published subject is removed from course requests automatically.
+`supportsCoursePage` validates the route against the selected course. HCI keeps its own practice, project, and glossary renderers. Design Systems cannot enter the HCI lab, and Data Visualization keeps its existing subject-specific project URLs. The library uses two courses per row and a subject-specific shared-style preview for Design Systems. `course/overview-system.tsx` animates a shared color and corner decision across a button, field, and selected option; its Color and Corners controls allow direct changes. The course overview reuses the preview with explanatory context. The animation pauses for hover/focus, supports explicit pause/play, stops outside the viewport or in background tabs, and respects reduced motion. These choices affect only the specimen, not the application theme. The published subject is removed from course requests automatically.
 
 ## Persistence and export
 
@@ -44,7 +44,7 @@ The learning command includes `tests/design-systems-course.test.ts` and `apps/we
 
 Release checks:
 
-- `bun run test:learning`: 54 passing tests, 0 failures.
+- `bun run test:learning`: 55 passing tests, 0 failures.
 - `bun run --cwd apps/web tsc --noEmit`: passes.
 - `CI=1 bun run build`: passes. Vite reports its bundle-size advisory; the application still has a large shared catalog/content chunk.
 - `bun run astryx doctor --built dist`: 26 passed, 0 warnings, 0 failures. This verifies built Astryx assets, not a complete source or accessibility audit.

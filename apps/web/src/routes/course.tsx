@@ -15,6 +15,7 @@ import { courseDuration, courseLessonHref, coursePageHref, dataVisualizationId }
 import { LearningSummary } from "@/course/learning-summary";
 import { OverviewChart } from "@/course/overview-chart";
 import { OverviewPerception } from "@/course/overview-perception";
+import { OverviewSystem } from "@/course/overview-system";
 import { getResumeLesson, useProgress } from "@/course/progress";
 
 export const Route = createFileRoute("/course")({
@@ -54,7 +55,7 @@ export function CourseOverview() {
               : <>{lessons.length} lessons <Text as="span" aria-hidden="true">·</Text> {courseDuration(course)}</>}
           </p>
         </VStack>
-        {course.id === dataVisualizationId ? <OverviewChart /> : course.cover === "perception" ? <OverviewPerception /> : <Card padding={0} className="course-hero-figure"><CourseArtwork kind={course.cover} /></Card>}
+        {course.id === dataVisualizationId ? <OverviewChart /> : course.cover === "perception" ? <OverviewPerception /> : course.cover === "system" ? <OverviewSystem /> : <Card padding={0} className="course-hero-figure"><CourseArtwork kind={course.cover} /></Card>}
       </HStack>
 
       {isMobile && (

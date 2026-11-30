@@ -1,0 +1,54 @@
+.system-overview-figure {
+  --system-accent: var(--accent-fill);
+  position: relative;
+  min-inline-size: 0;
+}
+.system-overview-figure[data-color="1"] { --system-accent: var(--chart-muted); }
+.system-overview-figure[data-color="2"] { --system-accent: var(--chart-secondary); }
+.system-overview-drawing { display: block; inline-size: 100%; block-size: auto; }
+.system-overview-preview,
+.system-overview-preview > figure { inline-size: 100%; block-size: 100%; }
+.system-overview-preview .system-overview-drawing { flex: 1; min-block-size: 0; block-size: 0; }
+.system-overview-controls { flex-shrink: 0; }
+.system-preview-controls { isolation: isolate; }
+.library-course-tile:hover .system-preview-controls { opacity: 1; }
+.system-drawing-label {
+  fill: var(--muted);
+  font-family: var(--font-family-body);
+  font-size: calc(var(--text-supporting-size) * .75);
+  font-weight: 500;
+  letter-spacing: .1em;
+}
+.system-source-panel { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+.system-connectors { fill: var(--system-accent); transition: fill var(--duration-medium-min) var(--ease-standard); }
+.system-connectors path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.system-accent {
+  fill: var(--system-accent);
+  transition: fill var(--duration-medium-min) var(--ease-standard), rx var(--duration-medium-min) var(--ease-standard);
+}
+.system-token-title,
+.system-field-label,
+.system-option-label { fill: var(--ink); font-family: var(--font-family-body); font-size: calc(var(--text-supporting-size) * .9); }
+.system-token-title { font-weight: 500; }
+.system-token-value { fill: var(--muted); font-family: var(--font-family-body); font-size: calc(var(--text-supporting-size) * .825); }
+.system-button-label { fill: var(--color-on-accent); font-family: var(--font-family-body); font-size: calc(var(--text-supporting-size) * .9); font-weight: 500; }
+.system-button-mark { fill: none; stroke: var(--color-on-accent); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.system-field {
+  fill: var(--surface);
+  stroke: var(--system-accent);
+  stroke-width: 1.5;
+  transition: stroke var(--duration-medium-min) var(--ease-standard), rx var(--duration-medium-min) var(--ease-standard);
+}
+.system-caret { fill: none; stroke: var(--system-accent); stroke-width: 1.5; transition: stroke var(--duration-medium-min) var(--ease-standard); }
+.system-placeholder { fill: var(--line); }
+@media (prefers-reduced-motion: reduce) {
+  .system-accent,
+  .system-connectors,
+  .system-field,
+  .system-caret { transition: none; }
+}
